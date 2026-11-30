@@ -1,0 +1,16 @@
+# Lance les deux conteneurs sur votre machine : docker compose up --build
+services:
+  backend:
+    build: ./backend            # construit l'image à partir de backend/Dockerfile
+    ports:
+      - "8081:8080"             # port 8081 de votre machine -> port 8080 du conteneur
+
+  frontend:
+    build: ./frontend           # construit l'image à partir de frontend/Dockerfile
+    ports:
+      - "8080:8080"             # port 8080 de votre machine -> port 8080 du conteneur
+    environment:
+      # Entre conteneurs, docker compose fait du nom du service une adresse : http://backend:8080
+      BACKEND_URL: http://backend:8080
+    depends_on:
+      - backend                 # démarre le backend en premier
