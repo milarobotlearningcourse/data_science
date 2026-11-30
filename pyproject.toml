@@ -39,6 +39,10 @@ llm = [
     "torch>=2.6,<3",
     "transformers>=4.45,<5",
 ]
+timeseries = [
+    "timestral",
+    "torch>=2.6,<3",
+]
 vision = [
     "torch>=2.6,<3",
     "torchvision>=0.21,<1",
@@ -50,3 +54,6 @@ vlm = [
     "python-box>=7,<8",
     "torch>=2.6,<3",
 ]
+
+[tool.uv.sources]
+timestral = { git = "https://github.com/mistralai/timestral.git", rev = "v1.0.0" }
